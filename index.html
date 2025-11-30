@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sistema Organizacional - MEI</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>Sistema Organizacional - MEI</h1>
+        <nav>
+          <ul>
+            <li>
+              <a href="#" class="nav-link active" data-tab="dashboard"
+                >Dashboard</a
+              >
+            </li>
+            <li><a href="#" class="nav-link" data-tab="tasks">Tarefas</a></li>
+            <li>
+              <a href="#" class="nav-link" data-tab="clients">Clientes</a>
+            </li>
+            <li>
+              <a href="#" class="nav-link" data-tab="finance">Financeiro</a>
+            </li>
+          </ul>
+        </nav>
+      </header>
+
+      <main>
+        <!-- Dashboard -->
+        <section id="dashboard" class="tab-content active">
+          <h2>Dashboard</h2>
+          <div class="dashboard-cards">
+            <div class="card">
+              <h3>Tarefas Pendentes</h3>
+              <p id="pending-tasks-count">0</p>
+            </div>
+            <div class="card">
+              <h3>Total de Clientes</h3>
+              <p id="total-clients-count">0</p>
+            </div>
+            <div class="card">
+              <h3>Receita do Mês</h3>
+              <p id="monthly-revenue">R$ 0,00</p>
+            </div>
+          </div>
+          <div class="recent-activities">
+            <h3>Atividades Recentes</h3>
+            <ul id="recent-activities-list">
+              <!-- Atividades serão inseridas via JavaScript -->
+            </ul>
+          </div>
+        </section>
+
+        <!-- Tarefas -->
+        <section id="tasks" class="tab-content">
+          <h2>Gerenciar Tarefas</h2>
+          <div class="task-form">
+            <input type="text" id="task-title" placeholder="Título da tarefa" />
+            <textarea
+              id="task-description"
+              placeholder="Descrição da tarefa"
+            ></textarea>
+            <input type="date" id="task-deadline" />
+            <select id="task-priority">
+              <option value="baixa">Baixa</option>
+              <option value="media">Média</option>
+              <option value="alta">Alta</option>
+            </select>
+            <button id="add-task-btn">Adicionar Tarefa</button>
+          </div>
+          <div class="task-filters">
+            <button class="filter-btn active" data-filter="all">Todas</button>
+            <button class="filter-btn" data-filter="pending">Pendentes</button>
+            <button class="filter-btn" data-filter="completed">
+              Concluídas
+            </button>
+          </div>
+          <div class="task-list" id="task-list">
+            <!-- Tarefas serão inseridas via JavaScript -->
+          </div>
+        </section>
+
+        <!-- Clientes -->
+        <section id="clients" class="tab-content">
+          <h2>Gerenciar Clientes</h2>
+          <div class="client-form">
+            <input type="text" id="client-name" placeholder="Nome do cliente" />
+            <input type="email" id="client-email" placeholder="E-mail" />
+            <input type="tel" id="client-phone" placeholder="Telefone" />
+            <button id="add-client-btn">Adicionar Cliente</button>
+          </div>
+          <div class="client-list" id="client-list">
+            <!-- Clientes serão inseridas via JavaScript -->
+          </div>
+        </section>
+
+        <!-- Financeiro -->
+        <section id="finance" class="tab-content">
+          <h2>Controle Financeiro</h2>
+          <div class="finance-form">
+            <input
+              type="text"
+              id="finance-description"
+              placeholder="Descrição"
+            />
+            <input type="number" id="finance-amount" placeholder="Valor" />
+            <select id="finance-type">
+              <option value="receita">Receita</option>
+              <option value="despesa">Despesa</option>
+            </select>
+            <input type="date" id="finance-date" />
+            <button id="add-finance-btn">Adicionar</button>
+          </div>
+          <div class="finance-summary">
+            <div class="summary-card">
+              <h3>Receitas</h3>
+              <p id="total-income">R$ 0,00</p>
+            </div>
+            <div class="summary-card">
+              <h3>Despesas</h3>
+              <p id="total-expenses">R$ 0,00</p>
+            </div>
+            <div class="summary-card">
+              <h3>Saldo</h3>
+              <p id="balance">R$ 0,00</p>
+            </div>
+          </div>
+          <div class="finance-list" id="finance-list">
+            <!-- Transações serão inseridas via JavaScript -->
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script src="js/tasks.js"></script>
+    <script src="js/clients.js"></script>
+  </body>
+</html>
